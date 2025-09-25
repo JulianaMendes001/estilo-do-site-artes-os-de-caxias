@@ -1,0 +1,183 @@
+/* ---------- VARIÁVEIS CSS ---------- */
+:root {
+    --transicao: all 0.3s ease;
+}
+
+/* ---------- REGRAS GERAIS ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transicao);
+}
+
+a:hover {
+    color: var(--cor-secundaria);
+}
+
+/* ---------- CABEÇALHO ---------- */
+header {
+    background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+    color: var(--cor-branco);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+nav ul li a {
+    position: relative;
+    font-weight: 500;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--cor-branco);
+    left: 0;
+    bottom: -4px;
+    transition: width 0.3s;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+    display: grid;
+    place-items: center;
+    height: 80vh;
+    text-align: center;
+    background: linear-gradient(135deg, #e0f7ff, #f4f7fb);
+    padding: 2rem;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    animation: slideDown 1s ease forwards;
+}
+
+.hero p {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    max-width: 600px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.75rem 2rem;
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    border-radius: 50px;
+    font-weight: bold;
+    transition: var(--transicao);
+}
+
+.btn:hover {
+    background: var(--cor-secundaria);
+    transform: translateY(-3px);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- SEÇÃO DE SERVIÇOS ---------- */
+.servicos {
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--cor-branco);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: var(--transicao);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--cor-secundaria) 0%, transparent 70%);
+    opacity: 0;
+    transition: var(--transicao);
+}
+
+.card:hover::before {
+    opacity: 0.2;
+    transform: rotate(20deg);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    color: var(--cor-primaria);
+}
+
+/* ---------- RODAPÉ ---------- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    margin-top: 3rem;
+}
+
+/* ---------- MEDIA QUERIES ---------- */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    nav ul {
+        gap: 1rem;
+    }
+}
