@@ -9,13 +9,18 @@
 /* Aqui defini as cores que vamos usar no site todo. Se precisar mudar alguma cor depois, é só mudar aqui
  */
  :root {
+    /*Parte do :root feita por: Juliana Mendes */
     --brand-color: #5C3A2C; /* Marrom escuro */
     --main-bg: #F5EFE9; /* Bege claro */
     --text-color: #333; /* Cinza escuro para o texto */
     --highlight-color: #8C5E47; /* Cor de destaque (marrom médio)*/
     --shadow-color:rgba(0, 0, 0, 0.15); /* Deixa uma sombra visível */
-}
-
+    /*Parte do :root feita por: Evanilson Gabriel */
+    --cor-primaria: var(--brand-color);
+    --cor-secundaria: var(--highlight-color);
+    --cor-branco: white;
+    --transicao: all 0.3s ease;
+    }
 
 body {
     font-family: "Merriweather", serif;
@@ -27,16 +32,27 @@ body {
 }
 
 /* Onde o conteúdo fica*/
-.container {
+.container.main-grid {
     max-width: 1100px; /* Largura máxima do contêiner */
     margin: 0 auto; /* Centraliza o contêiner */
     padding: 20px; /* Deixa um espaçamento interno */
     box-sizing: border-box; /* Faz com que o padding não adicione uma largura extra */
 }
 
-/* caixas de conteúdo */
-.section {
-    background-color: rgba(250, 247, 245, 0.774); /* Fundo branco */
+.main-grid {
+    display: block;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.sidebar {
+    width: 100%;
+    margin-top: 40px;
+}
+
+/* caixas de conteúdo (adaptei ao layout que fizeram) */
+.content, .card, .painel {
+    background-color: white; /* Fundo branco */
     padding: 40px; /* Espaçamento interno */
     border-radius: 10px; /* Cantos arredondados */
     box-shadow: 0 5px 15px var(--shadow-color); /* Deixa uma sombra suave */
@@ -46,8 +62,8 @@ body {
 }
 
 /* Efeito ao passar o mouse na caixa */
-.section:hover {
-    transform: translateY(-5px); /* Efeito de "levantar" a seção ao passar o mouse */
+.content:hover, .card:hover, .painel:hover {
+    transform: translateY(-6px); /* Efeito de "levantar" a seção ao passar o mouse */
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
@@ -99,11 +115,20 @@ h3 {
     font-size: 1.5em;
 }
 
-p {
+p:not(.cta-row) /*Estilizei com base no layout que fizeram */ {
     font-size: 1em; /* Tamanho do texto */
     line-height: 1.8; /* Espaçamento entre as linhas */
     max-width: 700px; /* Deixa uma largura máxima */
     margin: 0 auto 1.5em auto; /* Centraliza e dá espaço embaixo*/
+}
+
+.cta-row {
+    display: flex; 
+    justify-content: center;
+    gap: 22px;
+    margin-top: 3.5rem;
+    margin-bottom: 2rem;
+
 }
 
 /* Estilos para textos em negrito e itálico */
@@ -117,7 +142,6 @@ em, i {
 }
 
 /* Estilo para citações */
-
 blockquote {
     font-style: italic;
     font-size: 1.2rem;
@@ -244,8 +268,7 @@ label:hover {
 }
 
 /* Estilo para listas */
-ul,
-ol {
+ul, ol {
     margin: 0 0 20px 20px;
     padding: 0;
 }
@@ -258,17 +281,8 @@ li {
 
 /* Parte do CSS feita por: Evanilson Gabriel */
 
-/* ---------- VARIÁVEIS CSS ---------- */
-:root {
-    --transicao: all 0.3s ease;
-}
-
 /* ---------- REGRAS GERAIS ---------- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+
 
 a {
     color: inherit;
@@ -277,12 +291,12 @@ a {
 }
 
 a:hover {
-    color: var(--cor-secundaria);
+    color: var(--highlight-color);
 }
 
 /* ---------- CABEÇALHO ---------- */
 header {
-    color: var(--cor-branco);
+    color: white;
     padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
@@ -330,7 +344,7 @@ nav ul li a:hover::after {
     place-items: center;
     height: 80vh;
     text-align: center;
-    background: linear-gradient(135deg, #e0f7ff, #f4f7fb);
+    background: var(--main-bg);
     padding: 2rem;
 }
 
@@ -349,7 +363,7 @@ nav ul li a:hover::after {
     display: inline-block;
     margin-top: 2rem;
     padding: 0.75rem 2rem;
-    background: ;
+    background: var(--brand-color);
     color: var(--cor-branco);
     border-radius: 50px;
     font-weight: bold;
